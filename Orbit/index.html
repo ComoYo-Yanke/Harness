@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORBITAL — 深空观测站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050507;color:#faf9f6;font:14px Arial,"Microsoft YaHei",sans-serif;--a:#ff823e;overflow:hidden}main{height:100dvh;min-height:480px;position:relative;overflow:hidden;isolation:isolate}canvas,.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.sky{z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform-origin:69% 47%;touch-action:none;pointer-events:auto;cursor:grab}.sky:active{cursor:grabbing}#hole{width:100%;height:auto;inset:auto;left:69%;top:47%;transform:translate(-50%,-50%) rotate(-14deg);mix-blend-mode:screen}#dust{mix-blend-mode:screen}
+header,footer,.row,button,nav,.brand,.tools,.line,.data,.tag{display:flex;align-items:center}header,footer{position:absolute;left:5.3%;right:5.3%;justify-content:space-between}header{height:105px;top:0;border-bottom:1px solid #ffffff1f}button{background:none;border:0;color:inherit;cursor:pointer;gap:10px;font:inherit;padding:0;transition:.22s}button:hover{color:var(--a)}button:focus-visible{outline:2px solid var(--a);outline-offset:5px}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.brand{font:bold 21px Arial;letter-spacing:4px;gap:12px}.brand svg{width:45px;height:45px;color:var(--a);stroke-width:2.8}nav{gap:46px;height:100%;position:absolute;left:50%;transform:translateX(-50%)}nav button{height:100%;color:#aaa8aa;letter-spacing:2px;font-size:14px;position:relative}nav button:first-child{color:white}nav button:first-child:after{content:"";position:absolute;bottom:-1px;left:24%;width:50%;height:2px;background:var(--a);box-shadow:0 0 12px var(--a)}.tools{gap:23px}.tools button{font:12px Consolas,monospace;letter-spacing:1px}.tools i{height:19px;width:1px;background:#ffffff36}.tools svg{width:20px}.tools #sound svg{color:var(--a);width:25px}
+.copy{position:absolute;top:48%;left:7.3%;transform:translateY(-50%);transition:.55s;pointer-events:none}.tag,.mono,.label{font:12px Consolas,monospace;letter-spacing:2px}.tag{color:var(--a);gap:15px;font-weight:bold}.tag:before{content:"";width:38px;height:1px;background:currentColor}h1{margin:25px 0 13px -0.048em;font:bold clamp(70px,8.7vw,166px)/.95 Arial;letter-spacing:-.068em}h2{font-size:clamp(18px,1.5vw,26px);letter-spacing:5px;font-weight:500;margin:21px 0}p{line-height:2;color:#b6b2b1;font-size:15px;letter-spacing:.9px;margin:0}.copy p{max-width:min(370px,34vw)}.cta{margin-top:36px;background:var(--a);color:#110a06;padding:0 25px;height:52px;border-radius:30px;gap:24px;letter-spacing:2px;font-weight:bold;pointer-events:auto}.cta:hover{color:black;box-shadow:0 0 36px color-mix(in srgb,var(--a) 40%,transparent);transform:translateY(-2px)}.cta svg{width:18px;stroke-width:2}
+footer{bottom:0;height:16%;min-height:105px;border-top:1px solid #ffffff26}.row{gap:12px}.round{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff4a;justify-content:center}.round:hover{border-color:var(--a)}.line{gap:15px;margin-left:22px;font:15px Consolas}.line span{color:#84848a}.track{height:2px;width:9vw;background:#ffffff30}.track i{display:block;height:100%;background:var(--a);width:33.333%;transition:.6s}.data{gap:5vw}.data div{display:grid;gap:10px}.label{color:#949398;font-size:11px;letter-spacing:1.8px}.data strong{font:normal 21px Arial;letter-spacing:1px}.unit{font-size:12px;color:#bbb;margin-left:6px}.hint{position:absolute;bottom:20%;left:69%;transform:translateX(-50%);font-size:12px;color:#aaa6a5;letter-spacing:2px;gap:9px;pointer-events:none}.hint svg{width:17px}.zoom .copy{opacity:0;translate:-100px;visibility:hidden}.zoom .sky{transform:translateX(-19%) scale(1.46)}.zoom .hint{left:50%}#exit{display:none;position:absolute;left:5.3%;top:125px;border:1px solid #fff5;padding:12px 19px;border-radius:30px;background:#0006}.zoom #exit{display:flex}
+dialog{background:#101013f5;border:1px solid #fff3;border-radius:22px;color:white;padding:32px;width:min(490px,92vw)}dialog::backdrop{background:#0008;backdrop-filter:blur(10px)}dialog button{padding:18px 0;width:100%;border-top:1px solid #fff2;justify-content:space-between}dialog h2{margin:0 0 25px}dialog p{margin-bottom:20px}.close{display:block;width:auto;border:0;position:absolute;top:9px;right:26px;font-size:24px}.mobile{display:none}
+@media(max-width:850px){header{height:79px}.brand{font-size:16px;letter-spacing:2px;gap:7px}.brand svg{width:35px}nav{gap:20px}.tools{gap:13px}.tools span{display:none}.data{gap:3vw}.line{margin-left:7px;gap:8px}.copy p{font-size:13px}h1{font-size:9vw}}
+@media(max-width:680px),(max-aspect-ratio:4/5){nav,.hint,.tools i{display:none}.mobile{display:flex}.tools{gap:19px}#hole{left:54%;top:31%;width:165%}.copy{left:7%;top:51%;transform:none}.copy p{max-width:88%;font-size:13px;line-height:1.7}.tag{font-size:10px}h1{font-size:15vw;margin:14px 0 0}h2{margin:12px 0;font-size:16px;letter-spacing:3px}.cta{margin-top:18px;height:43px;font-size:13px;padding:0 20px}footer{height:11%;min-height:70px}.round{width:36px;height:36px}.data div:not(:last-child){display:none}.data strong{font-size:15px}.data div{gap:5px}.zoom .sky{transform:translate(-4%,17%) scale(1.6);transform-origin:54% 31%}.zoom .hint{display:flex;white-space:nowrap}#exit{top:96px}.copy{width:93%}}
+@media(max-height:730px){header{height:64px}.cta{margin-top:16px;height:41px}h2{margin:10px 0}h1{margin-top:12px}footer{min-height:60px}.copy p{font-size:12px;line-height:1.6}.tag{font-size:10px}}
+@media(max-height:610px){.copy p,.hint{display:none}h1{font-size:10vh}.copy{top:47%}header{height:54px}.data div:not(:last-child){display:none}}
+@media(min-width:681px) and (min-aspect-ratio:4/5){.sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05050799 0%,#050507ce 26%,transparent 49%);transition:opacity .6s;pointer-events:none}.zoom .sky:after{opacity:0}.copy p{max-width:min(350px,29vw)}}
+@media(min-height:760px) and (min-width:900px){header{height:90px}}
+</style>
+<main>
+<div class="sky"><canvas id="stars"></canvas><canvas id="hole" width="1800" height="1200"></canvas><canvas id="dust"></canvas></div>
+<header><div class="brand"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="25" ry="6.2" transform="rotate(-34 24 24)"/></svg>ORBITAL</div>
+<nav><button onclick="zoom(false)">观测台</button><button onclick="panel(0)">天体档案</button><button onclick="panel(1)">观测指南</button></nav>
+<div class="tools"><button id="sound" aria-label="切换环境音"><svg viewBox="0 0 26 24"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg><span>SOUND OFF</span></button><i></i><button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><button class="mobile" onclick="panel(0)" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
+<section class="copy"><div class="tag"></div><h1></h1><h2></h2><p></p><button class="cta" onclick="zoom(true)">进入轨道<svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></button></section>
+<button id="exit" onclick="zoom(false)">← 返回观测台</button>
+<div class="row hint"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>拖动旋转视角</div>
+<footer><div class="row"><button class="round" onclick="select(index-1)" aria-label="上一个"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="round" onclick="select(index+1)" aria-label="下一个"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><div class="line"><b></b><div class="track"><i></i></div><span>03</span></div></div><div class="data"></div></footer>
+<dialog><button class="close" onclick="this.parentNode.close()">×</button><article></article></dialog></main>
+<script>
+const $=s=>document.querySelector(s), tau=Math.PI*2, R=Math.random, sin=Math.sin,cos=Math.cos;
+const bodies=[
+['UMBRA','暗影之心','恒星级黑洞','光在这里弯折，时间在此处放缓。穿过炽热的吸积盘，凝视那片连光也无法逃离的深渊。','#ff8543','12.8','38','2,640'],
+['VEGA','苍蓝之眼','中等质量黑洞','幽蓝色的等离子体环绕着寂静的中心。远方星光被引力拉长，在黑暗边缘留下细细的弧线。','#71dafa','830','2,450','8,190'],
+['IRIS','紫罗兰星核','超大质量黑洞','在遥远的星系中央，亿万颗恒星围绕它旋转。紫色光带铺展成一座巨大的宇宙剧场。','#c39bff','420 万','1,240 万','26,000']];
+let index=0,angle=-14,tilt=1,down,ctx,gain,on=false;
+function zoom(v){$('main').classList.toggle('zoom',v)}
+function panel(guide){
+$('article').innerHTML=guide?'<h2>观测指南</h2><p>按住星空左右拖动，旋转吸积盘。上下拖动可改变倾角。点击「进入轨道」放大观测，按 Esc 返回。</p><p>使用方向键 ← → 切换天体。右上角可以开启合成环境音与全屏模式。</p><p>这是虚构的深空艺术体验。名称、参数及颜色均用于演示，画面并非科学模拟。</p><button onclick="panel(0)">浏览天体档案 →</button>':'<h2>天体档案</h2>'+bodies.map((d,i)=>'<button onclick="select('+i+');$(\'dialog\').close()"><b style="color:'+d[4]+'">0'+(i+1)+'　'+d[0]+'</b>'+d[1]+'　↗</button>').join('')+'<button onclick="panel(1)">观测指南 →</button>';
+$('dialog').showModal()}
+function select(i){
+index=(i+3)%3;let d=bodies[index];document.body.style.setProperty('--a',d[4]);
+$('.tag').textContent='DEEP SPACE　/　0'+(index+1);$('h1').textContent=d[0];$('h2').textContent=d[1]+' · '+d[2];$('.copy p').textContent=d[3];$('.line b').textContent='0'+(index+1);$('.track i').style.width=(index+1)*100/3+'%';
+$('.data').innerHTML=['相对质量','视界半径','距地距离'].map((n,j)=>'<div><span class="label">'+n+'</span><strong>'+d[5+j]+'<span class="unit">'+['M☉','km','光年'][j]+'</span></strong></div>').join('');
+angle=[-14,17,-28][index];tilt=[1,.88,1.1][index];transform();$('#hole').style.filter=['none','hue-rotate(180deg)','hue-rotate(250deg)'][index];
+$('.sky').animate([{opacity:.15},{opacity:1}],{duration:850});$('.copy').animate([{opacity:0,marginLeft:'20px'},{opacity:1,marginLeft:'0px'}],{duration:600})}
+function transform(){$('#hole').style.transform='translate(-50%,-50%) rotate('+angle+'deg) scaleY('+tilt+')'}
+$('.sky').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);down=[e.clientX,e.clientY,angle,tilt]};
+$('.sky').onpointermove=e=>{if(down){angle=down[2]+(e.clientX-down[0])*.28;tilt=Math.max(.6,Math.min(1.3,down[3]+(e.clientY-down[1])*.003));transform()}};
+$('.sky').onlostpointercapture=()=>down=null;
+onkeydown=e=>{if($('dialog').open)return;if(e.key==='ArrowRight')select(index+1);if(e.key==='ArrowLeft')select(index-1);if(e.key==='Escape')zoom(false)};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen();
+$('#sound').onclick=()=>{if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);[55,55.23,82.41,110,164.9,220.3].forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.1/(1+i*.6);o.connect(g).connect(gain);o.start()})}ctx.resume();on=!on;gain.gain.setTargetAtTime(+on,ctx.currentTime,.35);$('#sound span').textContent=on?'SOUND ON':'SOUND OFF';$('#sound').style.color=on?'var(--a)':''};
+const noise=Float32Array.from({length:65536},()=>R()-.5)
+function N(x,y){x+=4096;y+=4096;let i=Math.floor(x),j=Math.floor(y),k=(i+j*256)&65535;x-=i;y-=j;return (noise[k]*(1-x)+noise[k+1&65535]*x)*(1-y)+(noise[k+256&65535]*(1-x)+noise[k+257&65535]*x)*y}
+const E=Math.exp,A=Math.abs,H=Math.sqrt
+function draw(){
+let c=$('#hole').getContext('2d'),img=c.createImageData(1800,1200),p=img.data;
+for(let j=0,k=0;j<1200;j++)for(let i=0;i<1800;i++,k+=4){
+let x=(i-900)/202,y=(j-600)/202,r=H(x*x+y*y),a=Math.atan2(y,x),q=A(x),t=r-1,edge=Math.min(1,(4.45-q)*.85,(2.97-A(y))*.9);
+if(edge<=0)continue;
+let grain=R()-.5,b=0;
+if(t>-.018){
+let f=N(x*4,y*4)+N(x*13,y*13)*.5+N(x*32,y*32)*.22;
+b=(.21+f*.14)*E(-Math.max(0,t)*1.8)+.11*E(-A(t)*6)+.54*E(-A(t)*38)+1.7*E(-A(t)*210);
+b*=Math.min(1,(t+.018)*65)
+}
+let front=H(x*x+((y-.06)*6.3)**2),back=H(x*x+(y*1.03)**2);
+let u=(y<0?back:H(x*x+(y*1.35)**2))-1.09, h=1/(1+Math.exp((y+.07)*18));
+let ring=E(-A(u)*7)*(.38+h*.86)*Math.min(1,Math.max(0,(t+.016)*22));
+if(y>0)ring=E(-A(r-1.04)*17)*.52;
+let v=back*90+a*.7;
+let grainRing=.9+.5*N(v,a*3)+.42*N(v*2.8,a*9)+.26*N(v*6,a*20)+grain*.3;
+b+=ring*grainRing*(1-.38*x);
+let z=y-.11*Math.cos(x*.76)-.034;
+let thick=.055+.03*q;
+let line=z/thick;
+let w=line*8+sin(x*3)*.34+N(x*4,line*4)*.32;
+let streak=.95+.47*N(w,x*2)+.44*N(w*3,x*6)+.32*N(w*6,x*16)+.3*grain;
+let glow=E(-A(line)*.98)*1.54+E(-A(line)*.23)*.24;
+b+=glow*streak*(1.03-.18*x)*E(-q*q*.14);
+let outer=H(x*x+((y-.053)*6.2)**2);
+if(outer>1.25 && q>.92){
+let s=outer*27+N(x*4,y*12)*.45;
+b+=Math.max(0,.42+N(s,a*9)*.47+N(s*3,a*31)*.38+grain*.36)*E(-(outer-1.25)*.73)*Math.min(1,(q-.92)*4)*(1-.19*x)
+}
+b=Math.max(0,b*edge*(.99+.21*grain));
+p[k]=Math.min(255,410*b);p[k+1]=Math.min(255,130*b+48*b*b);p[k+2]=Math.min(255,48*b+51*b**3);p[k+3]=255
+}
+c.putImageData(img,0,0)}
+let W,Ht,particles=[];
+function sky(){
+const cv=$('#stars'),dust=$('#dust'),c=cv.getContext('2d');W=cv.width=dust.width=innerWidth;Ht=cv.height=dust.height=innerHeight;
+c.fillStyle='#050508';c.fillRect(0,0,W,Ht);
+for(let i=0;i<W*Ht/340;i++){
+let x=R()*W,y=R()*Ht,k=R(),l=k**9*1.25+.22;
+c.fillStyle='rgba(218,226,255,'+(.07+R()*.65)*(x<W*.44?.52:1)+')';c.fillRect(x,y,l,l)}
+particles=Array.from({length:740},()=>[R()*tau,1.15+R()**1.8*3.1,R(),R()])
+}
+function frame(ms){
+let c=$('#dust').getContext('2d'),h=$('#hole'),S=h.offsetWidth/1800*202;
+c.clearRect(0,0,W,Ht);c.save();c.translate(h.offsetLeft,h.offsetTop);c.rotate(angle*tau/360);c.scale(S,S*tilt);c.fillStyle=bodies[index][4];
+for(let [a,r,v,k] of particles){a+=ms*.00018/r;let x=cos(a)*r,y=sin(a)*r*(.09+v*.27);if(x*x+y*y<1.16)continue;
+c.globalAlpha=(.07+.68*k)*(.6+.4*sin(ms*.001+v*51));c.fillRect(x*202,y*202,.7+k*2,.6+k)}
+c.restore();requestAnimationFrame(frame)}
+onresize=sky;select(0);sky();draw();requestAnimationFrame(frame)
+</script></html>
